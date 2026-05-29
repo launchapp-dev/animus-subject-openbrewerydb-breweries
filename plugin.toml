@@ -1,0 +1,44 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-openbrewerydb-breweries"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Open Brewery DB breweries subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-openbrewerydb-breweries"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "openbrewerydb.brewery/list",
+  "openbrewerydb.brewery/get",
+  "openbrewerydb.brewery/schema",
+  "health/check",
+]
+subject_kinds = ["openbrewerydb.brewery"]
+
+[[env]]
+key = "OPENBREWERYDB_QUERY"
+description = "Optional Open Brewery DB search query. Defaults to san diego."
+required = false
+
+[[env]]
+key = "OPENBREWERYDB_API_URL"
+description = "Optional Open Brewery DB API base URL. Defaults to https://api.openbrewerydb.org/v1."
+required = false
+
+[[env]]
+key = "OPENBREWERYDB_LOCAL_QUERY"
+description = "Optional local text query applied to breweries after fetch."
+required = false
+
+[[env]]
+key = "OPENBREWERYDB_LIMIT"
+description = "Optional maximum brewery count from 1 to 100. Defaults to 25."
+required = false
